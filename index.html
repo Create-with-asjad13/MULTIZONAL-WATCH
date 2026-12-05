@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Clock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>🌍 World Clock</h1>
+      <p id="localInfo" class="muted"></p>
+    </header>
+
+    <section class="controls">
+      <select id="zoneSelect" aria-label="Choose a city"></select>
+      <button id="addBtn">+ Add</button>
+      <button id="formatBtn" class="ghost">24h</button>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+    <section id="clocks" class="grid"></section>
+
+    <footer class="muted">Time data: <a href="https://timeapi.io" target="_blank" rel="noopener">TimeAPI.io</a></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

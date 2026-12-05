@@ -1,0 +1,41 @@
+# 🌍 World Clock
+
+A simple multi-time-zone clock web app made with HTML, CSS and JavaScript. It shows the live time of cities around the world using the free [TimeAPI.io](https://timeapi.io) API (no API key needed).
+
+## Features
+
+- Live clocks for multiple cities
+- Add or remove cities
+- 12-hour / 24-hour format
+- Saves your cities in the browser (localStorage)
+
+## How to Run
+
+1. Download the project folder.
+2. Open `index.html` in your browser.
+
+## How the API Works
+
+The app uses the free TimeAPI.io REST API. No API key or signup is needed.
+
+1. For each city, the app sends a GET request with the city's time zone name:
+
+   ```
+   https://timeapi.io/api/time/current/zone?timeZone=Asia/Kolkata
+   ```
+
+2. The API replies with JSON containing the current local time of that zone (year, month, day, hour, minute, seconds, and more).
+3. The app compares that time with your device's clock and stores the difference (offset).
+4. Every second, the app adds this offset to your device's time to update the clock, so no extra API calls are needed.
+5. The API is called again every 5 minutes to stay accurate (for example, during daylight saving changes).
+6. If the API is not reachable, the app uses the browser's built-in time zone support instead.
+
+## Files
+
+- `index.html` - page structure
+- `style.css` - styling
+- `script.js` - API calls and clock logic
+
+## Built With
+
+HTML, CSS, JavaScript, TimeAPI.io
